@@ -118,14 +118,6 @@ a { text-decoration: none; color: inherit; }
   flex-wrap: wrap;
 }
 .store-badge img { display: block; height: 60px; width: auto; }
-.store-badge.is-soon { opacity: 0.45; filter: grayscale(1); }
-.soon-note {
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--orange-dark);
-}
 
 /* Leo on his hill */
 .scene {
