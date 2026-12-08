@@ -19,7 +19,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <!-- Hide the still Leo until we know whether the animation will load, so the two never swap
+       on screen. After 5 seconds without the animation, show the still and keep it. -->
+  <script>
+    (function (d) {
+      d.classList.add('leo-wait');
+      setTimeout(function () { d.classList.remove('leo-wait'); }, 5000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <div class="page">
@@ -86,7 +94,9 @@
   <script src="https://unpkg.com/@rive-app/canvas@2.46.0/rive.js"></script>
   <script>
     (function () {
-      if (!window.rive) return;
+      var root = document.documentElement;
+      function showStill() { root.classList.remove('leo-wait'); }
+      if (!window.rive) return showStill();
       var scene = document.querySelector('.scene');
       var canvas = scene.querySelector('.leo-rive');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,9 +108,16 @@
         autoplay: !still,
         layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.BottomCenter }),
         onLoad: function () {
+          // Too slow: the still Leo is already showing, so keep it rather than swap.
+          if (!root.classList.contains('leo-wait')) { leo.cleanup(); return; }
           leo.resizeDrawingSurfaceToCanvas();
-          scene.classList.add('is-live');
-        }
+          // Wait a frame so the first pose is drawn before the canvas appears.
+          requestAnimationFrame(function () {
+            root.classList.add('leo-live');
+            root.classList.remove('leo-wait');
+          });
+        },
+        onLoadError: showStill
       });
       window.addEventListener('resize', function () { leo.resizeDrawingSurfaceToCanvas(); });
     })();

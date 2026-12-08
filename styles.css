@@ -148,7 +148,9 @@ a { text-decoration: none; color: inherit; }
   max-width: none;
   transform: translateX(-50%);
 }
-/* The Rive Leo, drawn over the still one; the still hides once the file has loaded. */
+/* The Rive Leo. Only one Leo is ever shown: while the animation loads (leo-wait)
+   neither is visible; once it is ready (leo-live) it fades in. If it fails or is slow,
+   leo-wait is dropped and the still picture shows instead, with no swap afterwards. */
 .leo-rive {
   position: absolute;
   left: 50%;
@@ -158,8 +160,11 @@ a { text-decoration: none; color: inherit; }
   transform: translateX(-50%);
   visibility: hidden;
 }
-.scene.is-live .leo-rive { visibility: visible; }
-.scene.is-live .leo { visibility: hidden; }
+.leo-wait .leo,
+.leo-live .leo { visibility: hidden; }
+.leo-live .leo-rive { visibility: visible; animation: leo-in 0.35s ease-out; }
+@keyframes leo-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .leo-live .leo-rive { animation: none; } }
 
 /* Legal pages (Terms, Privacy) */
 .legal {
