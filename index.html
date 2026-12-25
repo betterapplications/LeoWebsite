@@ -4,26 +4,51 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-itunes-app" content="app-id=6830301993" />
-  <title>Leo — Work Out With a Partner, Keep Your Pet Happy</title>
-  <meta name="description" content="Leo helps you and your partner stay consistent with working out and spend more time together. Share a weekly goal, see each other's workouts, and whoever skips owes the wager." />
+  <title>Leo: Couples Workout App for Staying Consistent</title>
+  <meta name="description" content="Leo is the iPhone workout app for couples. Set a weekly goal, share gym photos and keep each other going, at home or long distance." />
+  <link rel="canonical" href="https://leofitness.app/" />
 
   <!-- Open Graph / social preview -->
-  <meta property="og:title" content="Leo — Stay consistent, together" />
-  <meta property="og:description" content="Share a weekly workout goal with your partner. Whoever skips owes the wager." />
+  <meta property="og:title" content="Leo: Couples Workout App for Staying Consistent" />
+  <meta property="og:description" content="Set a weekly goal, share gym photos and keep each other going, at home or long distance." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://leofitness.app" />
-  <meta property="og:image" content="https://leofitness.app/assets/app-icon.png" />
+  <meta property="og:url" content="https://leofitness.app/" />
+  <meta property="og:site_name" content="Leo" />
+  <meta property="og:image" content="https://leofitness.app/assets/link-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two orange cats, Leo in a blue sweatband and his girl in a pink bow, beside the words The couples workout app for iPhone" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- App details for search engines. True facts only: no ratings, no prices. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Leo: Couples & Partner Workout",
+    "description": "Leo is an iPhone workout app that helps couples stay consistent together, near or far.",
+    "url": "https://leofitness.app/",
+    "image": "https://leofitness.app/assets/app-icon.png",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "iOS 18.0 or later",
+    "installUrl": "https://apps.apple.com/app/id6830301993",
+    "publisher": { "@type": "Organization", "name": "Better Applications LLC", "url": "https://leofitness.app/" }
+  }
+  </script>
 
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
-  <!-- Hide the still Leo until we know whether the animation will load, so the two never swap
-       on screen. After 5 seconds without the animation, show the still and keep it. -->
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <!-- Computers get the animated Leo; phones and reduced motion get the still picture, which is far smaller.
+       Hide the still until we know whether the animation will load, so the two never swap on
+       screen. After 5 seconds without the animation, show the still and keep it. -->
   <script>
     (function (d) {
+      window.leoAnimated = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches;
+      if (!window.leoAnimated) return;
       d.classList.add('leo-wait');
       setTimeout(function () { d.classList.remove('leo-wait'); }, 5000);
     })(document.documentElement);
@@ -33,11 +58,12 @@
   <div class="page">
 
     <!-- Header / logo -->
-    <header class="site-header">
+    <header class="site-header site-header-home">
       <a class="brand" href="/">
         <img class="brand-logo" src="assets/favicon.png" alt="Leo app icon" />
         <span class="brand-word">Leo</span>
       </a>
+      <a class="get-app" href="https://apps.apple.com/app/apple-store/id6830301993?pt=129087522&amp;ct=web&amp;mt=8">Get the app</a>
     </header>
 
     <!-- Main panel -->
@@ -48,17 +74,18 @@
         <div class="hero-copy">
           <h1 class="hero-title">Stay consistent and see more of
             <span class="hero-accent">each other</span></h1>
-          <p class="hero-sub">Motivation fades by week two, and busy weeks leave little time together.
-            Leo turns working out into something you two do as a team, with a little cat cheering you both on.</p>
+          <p class="hero-sub">Leo is a couples workout app for iPhone, for partners at home or long distance.
+            Set a weekly goal, share a photo after every workout, and keep each other going, with a little cat
+            cheering you both on.</p>
 
           <ul class="tiles">
             <li class="tile tile-orange">One weekly goal you share</li>
-            <li class="tile tile-teal">Whoever skips owes the wager</li>
+            <li class="tile tile-teal">You pick what the loser owes</li>
             <li class="tile tile-blue">See every workout your partner logs</li>
           </ul>
 
           <div class="hero-cta">
-            <a class="store-badge" href="https://apps.apple.com/app/id6830301993">
+            <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6830301993?pt=129087522&amp;ct=web&amp;mt=8">
               <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60" />
             </a>
           </div>
@@ -68,12 +95,76 @@
         <div class="scene" aria-hidden="true">
           <div class="hill hill-back"></div>
           <div class="hill hill-front"></div>
-          <img class="leo" src="assets/leo.png" alt="" />
+          <img class="leo" src="assets/leo.webp" width="720" height="801" alt="" />
           <canvas class="leo-rive" width="846" height="941"></canvas>
         </div>
 
       </div>
     </main>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+      <h2>How it works</h2>
+      <p class="section-sub">Leo is a workout accountability app made for two. Join with one code and start your week.</p>
+      <div class="panels">
+        <article class="panel panel-orange">
+          <h3>Set a weekly goal together</h3>
+          <p>Pick how many days you'll each work out. Any days you like.</p>
+          <img class="panel-card" src="assets/how-goal.webp" width="720" height="444" loading="lazy" alt="Leo showing one week for two partners, who both hit 4 of 4 workouts" />
+        </article>
+        <article class="panel panel-teal">
+          <h3>Pick what the loser owes</h3>
+          <p>A massage, dinner, coffee, or an idea of your own.</p>
+          <img class="panel-card panel-card-box" src="assets/how-owes.webp" width="720" height="313" loading="lazy" alt="Leo's choices for what you owe if you miss your goal: a massage, dinner, coffee or a surprise gift" />
+        </article>
+        <article class="panel panel-yellow">
+          <h3>Keep your streak going</h3>
+          <p>Every week you both hit your goals, your streak grows.</p>
+          <img class="panel-card" src="assets/how-streak.webp" width="720" height="339" loading="lazy" alt="Leo showing two partners with 4 of 4 workouts each and a 3-week streak" />
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ: native dropdowns, so every answer is in the page for search engines -->
+    <section class="section" id="questions">
+      <h2>Questions couples ask</h2>
+      <div class="faq">
+        <details>
+          <summary><h3>Is Leo free?</h3></summary>
+          <p>Leo is free to download. A Leo Pro subscription unlocks the full app, and the yearly plan starts with a free trial for new subscribers.</p>
+        </details>
+        <details>
+          <summary><h3>Do both partners need to pay?</h3></summary>
+          <p>No. One Leo Pro subscription covers you both. Your partner joins free with your code.</p>
+        </details>
+        <details>
+          <summary><h3>Does Leo work for long distance couples?</h3></summary>
+          <p>Yes. You don't need the same gym, or even the same city. You share one week, not one schedule, so you can
+            each work out whenever suits you. Your partner gets a notification, sees your photo and can react to it,
+            and Leo's widget keeps their latest one on your home screen. If someone misses their goal, save what they
+            owe for your next visit.</p>
+        </details>
+        <details>
+          <summary><h3>Is Leo on Android?</h3></summary>
+          <p>Not right now. Leo is for iPhone and needs iOS 18 or later, so you'll both need an iPhone.</p>
+        </details>
+        <details>
+          <summary><h3>What happens if someone misses their goal?</h3></summary>
+          <p>They owe whatever you two agreed, like dinner or a massage. If you both hit your goal, or you both miss, nobody owes a thing. Leo only keeps track. It never handles money.</p>
+        </details>
+        <details>
+          <summary><h3>What kind of workouts count?</h3></summary>
+          <p>Any kind: gym, running, yoga, pilates, home workouts, walks or sports. If it counts for you, it counts in Leo.</p>
+        </details>
+        <details>
+          <summary><h3>Who is Leo?</h3></summary>
+          <p>Leo is the orange cat you two share. He celebrates every workout you log, and workouts earn fish you can spend on hats, glasses and more for him.</p>
+        </details>
+      </div>
+      <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6830301993?pt=129087522&amp;ct=web&amp;mt=8">
+        <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60" loading="lazy" />
+      </a>
+    </section>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -91,35 +182,39 @@
 
   <!-- Leo, animated from the app's own Rive file: waves hi on a loop.
        The still picture stays underneath until the file loads, and if it never does. -->
-  <script src="https://unpkg.com/@rive-app/canvas@2.46.0/rive.js"></script>
   <script>
     (function () {
+      if (!window.leoAnimated) return;
       var root = document.documentElement;
       function showStill() { root.classList.remove('leo-wait'); }
-      if (!window.rive) return showStill();
-      var scene = document.querySelector('.scene');
-      var canvas = scene.querySelector('.leo-rive');
-      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var leo = new rive.Rive({
-        src: 'assets/leo.riv',
-        canvas: canvas,
-        artboard: 'Leo_v6',
-        animations: 'wave_hi',
-        autoplay: !still,
-        layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.BottomCenter }),
-        onLoad: function () {
-          // Too slow: the still Leo is already showing, so keep it rather than swap.
-          if (!root.classList.contains('leo-wait')) { leo.cleanup(); return; }
-          leo.resizeDrawingSurfaceToCanvas();
-          // Wait a frame so the first pose is drawn before the canvas appears.
-          requestAnimationFrame(function () {
-            root.classList.add('leo-live');
-            root.classList.remove('leo-wait');
-          });
-        },
-        onLoadError: showStill
-      });
-      window.addEventListener('resize', function () { leo.resizeDrawingSurfaceToCanvas(); });
+      function start() {
+        var scene = document.querySelector('.scene');
+        var leo = new rive.Rive({
+          src: 'assets/leo.riv',
+          canvas: scene.querySelector('.leo-rive'),
+          artboard: 'Leo_v6',
+          animations: 'wave_hi',
+          autoplay: true,
+          layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.BottomCenter }),
+          onLoad: function () {
+            // Too slow: the still Leo is already showing, so keep it rather than swap.
+            if (!root.classList.contains('leo-wait')) { leo.cleanup(); return; }
+            leo.resizeDrawingSurfaceToCanvas();
+            // Wait a frame so the first pose is drawn before the canvas appears.
+            requestAnimationFrame(function () {
+              root.classList.add('leo-live');
+              root.classList.remove('leo-wait');
+            });
+          },
+          onLoadError: showStill
+        });
+        window.addEventListener('resize', function () { leo.resizeDrawingSurfaceToCanvas(); });
+      }
+      var js = document.createElement('script');
+      js.src = 'https://unpkg.com/@rive-app/canvas@2.46.0/rive.js';
+      js.onload = start;
+      js.onerror = showStill;
+      document.head.appendChild(js);
     })();
   </script>
 </body>
